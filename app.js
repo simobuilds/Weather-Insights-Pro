@@ -181,4 +181,11 @@ app.post("/translate-full-page", async (req, res) => {
 });
 
 // --- 5. START SERVER ---
-app.listen(PORT, () => console.log(`✅ Professional Weather App running on port ${PORT}`));
+// Keep this part for local development
+if (process.env.NODE_ENV !== 'production') {
+    const PORT = process.env.PORT || 3000;
+    app.listen(PORT, () => console.log(`✅ Professional Weather App running on port ${PORT}`));
+}
+
+// MANDATORY FOR VERCEL: Export the app object
+module.exports = app;
